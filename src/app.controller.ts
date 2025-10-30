@@ -9,4 +9,19 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
+
+  // AGREGAR ESTOS ENDPOINTS NUEVOS
+  @Get('health')
+  getHealth() {
+    return {
+      status: 'OK',
+      timestamp: new Date().toISOString(),
+      message: 'Server is running',
+    };
+  }
+
+  @Get('ping')
+  getPing() {
+    return { pong: Date.now() };
+  }
 }
