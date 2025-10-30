@@ -5,11 +5,11 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Configuración más específica de CORS
+  // Configuración CORS explícita
   app.enableCors({
     origin: [
       'https://seguridad-actividad-ana-frontend-8my3bqi43.vercel.app',
-      'https://seguridad-actividad-ana-frontend.vercel.app', // Por si hay redirección
+      'https://seguridad-actividad-ana-frontend.vercel.app',
     ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
@@ -22,7 +22,6 @@ async function bootstrap() {
     ],
   });
 
-  // Validación global de DTOs
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -33,10 +32,12 @@ async function bootstrap() {
     }),
   );
 
-  const port = Number(process.env.PORT ?? 3000);
-  const host = process.env.HOST ?? '0.0.0.0';
+  // SOLUCIÓN: Manejo seguro del PORT
+  const port = process.env.PORT ? parseInt(process.env.PORT) : 3000;
+  const host = '0.0.0.0';
+
   await app.listen(port, host);
-  const url = await app.getUrl();
-  console.log(`API escuchando en ${url} (host=${host})`);
+  console.log(`🚀 API escuchando en http://${host}:${port}`);
+  console.log(`🔧 PORT variable: ${process.env.PORT}`);
 }
 bootstrap();
